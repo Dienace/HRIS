@@ -1,0 +1,18 @@
+.sso-footer {
+    color: #808895;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    font: 13px/1.6 Arial, Helvetica, sans-serif;
+    padding: 8px 24px 12px;
+    text-align: center;
+}
+
+.sso-dashboard {
+    display: flex;
+    flex-direction: column;
+}
+
+.sso-dashboard > main {
+    flex: 1 0 auto;
+}

@@ -1,0 +1,198 @@
+.md-content table#master-data-table {
+    border: 1px solid #cfd3d9;
+    border-collapse: collapse !important;
+    color: #55595e;
+    font: 13px/1.55 Arial, Helvetica, sans-serif;
+}
+
+.md-content table#master-data-table > thead > tr > th {
+    padding: 14px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #bfc5cd !important;
+    background: #fff;
+    box-shadow: none;
+    color: #565c65;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.md-content table#master-data-table > thead > tr > th.sorting,
+.md-content table#master-data-table > thead > tr > th.sorting_asc,
+.md-content table#master-data-table > thead > tr > th.sorting_desc {
+    padding-right: 30px !important;
+}
+
+.md-content table#master-data-table > thead > tr > th.sorting:after,
+.md-content table#master-data-table > thead > tr > th.sorting_asc:after,
+.md-content table#master-data-table > thead > tr > th.sorting_desc:after {
+    top: 50% !important;
+}
+
+.md-content table#master-data-table > tbody > tr > td {
+    padding: 14px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #d3d6dc !important;
+    background: #fff;
+    box-shadow: none;
+    color: #55595e;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.md-content table#master-data-table > tbody > tr:nth-child(odd) > td {
+    background: #f0f0f0;
+}
+
+.md-content table#master-data-table > tbody > tr:last-child > td {
+    border-bottom: 0 !important;
+}
+
+.md-content .dataTables_wrapper .dataTables_length,
+.md-content .dataTables_wrapper .dataTables_filter,
+.md-content .dataTables_wrapper .dataTables_info,
+.md-content .dataTables_wrapper .dataTables_paginate {
+    color: #78818b;
+    font-size: 12px;
+}
+
+.md-content .dataTables_wrapper .dataTables_length select,
+.md-content .dataTables_wrapper .dataTables_filter input {
+    min-height: 36px;
+    border: 1px solid #cfd3d9;
+    border-radius: 0;
+    color: #55595e;
+}
+
+.md-content .dataTables_wrapper .page-item.active .page-link {
+    border-color: #073780;
+    background: #073780;
+    color: #fff;
+}
+
+.md-content .dataTables_wrapper .page-link {
+    color: #073780;
+}
+
+@media (max-width: 800px) {
+    .md-content.loa-main {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .md-content .page-header {
+        min-width: 0;
+    }
+
+    .md-content .page-header .breadcrumb {
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .md-content .table-wrap {
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .md-content .table-wrap > .dataTables_wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .md-content .table-wrap #master-data-table {
+        min-width: max-content;
+    }
+
+    .md-content .dataTables_wrapper > .row {
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .md-content .dataTables_wrapper .dataTables_length,
+    .md-content .dataTables_wrapper .dataTables_filter {
+        float: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0 10px;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .md-content .dataTables_wrapper .dataTables_filter input {
+        box-sizing: border-box;
+        max-width: calc(100% - 3.5em);
+    }
+
+    .md-content .dataTables_wrapper .dataTables_length select {
+        max-width: 6em;
+    }
+
+    .md-content .dataTables_wrapper .dataTables_info,
+    .md-content .dataTables_wrapper .dataTables_paginate {
+        float: none;
+        width: 100%;
+        padding: 10px 0 0;
+        text-align: left;
+        white-space: normal;
+    }
+
+    .md-content .dataTables_wrapper .dataTables_paginate {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .md-content .page-card,
+    .md-content .asdos-index-card,
+    .md-content .asdos-form-card,
+    .md-content .dosen-form-card {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    .md-content .asdos-index-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .md-content.loa-main {
+        padding: 14px;
+    }
+
+    .md-content .page-header {
+        margin: -14px -14px 14px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .md-content .page-title {
+        font-size: 1.3rem;
+        overflow-wrap: anywhere;
+    }
+
+    .md-content .table-wrap #master-data-table > thead > tr > th,
+    .md-content .table-wrap #master-data-table > tbody > tr > td {
+        padding: 10px 12px !important;
+    }
+
+    .md-content .dataTables_wrapper > .row > [class*="col-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .md-content .asdos-index-heading > .btn {
+        max-width: 100%;
+        white-space: normal;
+    }
+}

@@ -1,0 +1,114 @@
+table.dataTable {
+  margin-top: 18px !important;
+  margin-bottom: 14px !important;
+}
+
+#table-data_processing {
+  z-index: 9999999999 !important;
+}
+
+.custom-processing-main {
+  text-align: right;
+  font-weight: bold;
+  color: #525252;
+  margin-top: 10px;
+  font-size: 20pt;
+  text-shadow: 2px 2px 5px rgb(206, 206, 206);
+  background-color: rgb(241, 241, 241);
+  padding-right: 20px;
+  border-radius: 6px;
+}
+
+.custom-processing {
+  text-align: right;
+  font-weight: bold;
+  color: #888888;
+  margin-top: 10px;
+}
+
+.datatables-show-lenght{
+  padding: 8px;
+  border: 1px solid #cbcbcb;
+  border-right: 0px;
+  color: #8d8d8d;
+  border-radius: 3px 0px 0px 3px;
+}
+
+#table-data_length {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+#table-data_next {
+  margin-right: 10px;
+}
+
+.datatables-search-form {
+  min-width: 150px !important;
+}
+
+#table-data_info {
+  margin-left: 15px;
+}
+
+#table-data_filter {
+  margin-bottom: 10px;
+}
+
+table.dataTable thead>tr>th.sorting:before,
+table.dataTable thead>tr>th.sorting_asc:before,
+table.dataTable thead>tr>th.sorting_desc:before,
+table.dataTable thead>tr>th.sorting_asc_disabled:before,
+table.dataTable thead>tr>th.sorting_desc_disabled:before,
+table.dataTable thead>tr>td.sorting:before,
+table.dataTable thead>tr>td.sorting_asc:before,
+table.dataTable thead>tr>td.sorting_desc:before,
+table.dataTable thead>tr>td.sorting_asc_disabled:before,
+table.dataTable thead>tr>td.sorting_desc_disabled:before {
+    bottom:50%;
+    content:"▲";
+    content:"▲"/"";
+    right: 0.8em !important;
+}
+table.dataTable thead>tr>th.sorting:after,
+table.dataTable thead>tr>th.sorting_asc:after,
+table.dataTable thead>tr>th.sorting_desc:after,
+table.dataTable thead>tr>th.sorting_asc_disabled:after,
+table.dataTable thead>tr>th.sorting_desc_disabled:after,
+table.dataTable thead>tr>td.sorting:after,
+table.dataTable thead>tr>td.sorting_asc:after,
+table.dataTable thead>tr>td.sorting_desc:after,
+table.dataTable thead>tr>td.sorting_asc_disabled:after,
+table.dataTable thead>tr>td.sorting_desc_disabled:after {
+    top:15px !important;
+    content:"▼";
+    content:"▼"/""
+}
+
+table.dataTable thead>tr>th.sorting:before,
+table.dataTable thead>tr>th.sorting:after,
+table.dataTable thead>tr>th.sorting_asc:before,
+table.dataTable thead>tr>th.sorting_asc:after,
+table.dataTable thead>tr>th.sorting_desc:before,
+table.dataTable thead>tr>th.sorting_desc:after,
+table.dataTable thead>tr>th.sorting_asc_disabled:before,
+table.dataTable thead>tr>th.sorting_asc_disabled:after,
+table.dataTable thead>tr>th.sorting_desc_disabled:before,
+table.dataTable thead>tr>th.sorting_desc_disabled:after,
+table.dataTable thead>tr>td.sorting:before,
+table.dataTable thead>tr>td.sorting:after,
+table.dataTable thead>tr>td.sorting_asc:before,
+table.dataTable thead>tr>td.sorting_asc:after,
+table.dataTable thead>tr>td.sorting_desc:before,
+table.dataTable thead>tr>td.sorting_desc:after,
+table.dataTable thead>tr>td.sorting_asc_disabled:before,
+table.dataTable thead>tr>td.sorting_asc_disabled:after,
+table.dataTable thead>tr>td.sorting_desc_disabled:before,
+table.dataTable thead>tr>td.sorting_desc_disabled:after {
+  position:absolute;
+  display:block;
+  opacity:.125;
+  right:10px;
+  line-height:9px;
+  font-size:.8em
+}

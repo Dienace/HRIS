@@ -26,20 +26,52 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'username' => fake()->unique()->userName(),
+            'password' => static::$password ??= Hash::make('password123'),
+            'role' => User::ROLE_KARYAWAN,
+            'is_active' => true,
+            'last_login_at' => null,
             'remember_token' => Str::random(10),
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * Indicate that the user has the perusahaan role.
      */
-    public function unverified(): static
+    public function perusahaan(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_PERUSAHAAN,
+        ]);
+    }
+
+    /**
+     * Indicate that the user has the admin_hr role.
+     */
+    public function adminHr(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_ADMIN_HR,
+        ]);
+    }
+
+    /**
+     * Indicate that the user has the karyawan role.
+     */
+    public function karyawan(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => User::ROLE_KARYAWAN,
+        ]);
+    }
+
+    /**
+     * Indicate that the user account is inactive.
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_active' => false,
         ]);
     }
 }
