@@ -371,7 +371,7 @@
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
 </head>
 
-<body class="loa-portal">
+<body class="loa-portal @hasSection('mobile_bottom_nav') prs-has-bottom-nav @endif">
     @include('partials.header', [
         'headerTitle' => trim($__env->yieldContent('header_title', 'Human Resource Information System')),
         'showSidebarToggle' => true,
@@ -387,42 +387,49 @@
                 <small>Pengelolaan Sumber Daya Manusia</small>
             </div>
             <nav class="md-nav" aria-label="Menu HRIS">
-                <a class="md-nav-link {{ request()->routeIs('*.dashboard') ? 'active' : '' }}"
-                    href="{{ route('dashboard') }}"
-                    @if (request()->routeIs('*.dashboard')) aria-current="page" @endif>
-                    <i class="fa fa-tachometer md-nav-icon" aria-hidden="true"></i>Dashboard
-                </a>
-                <a class="md-nav-link" href="#">
-                    <i class="fa fa-users md-nav-icon" aria-hidden="true"></i>Data Karyawan
-                </a>
-                <a class="md-nav-link" href="#">
-                    <i class="fa fa-sitemap md-nav-icon" aria-hidden="true"></i>Divisi &amp; Jabatan
-                </a>
-                <button class="md-parent" id="absensi-menu-toggle" type="button" aria-expanded="false"
-                    aria-controls="absensi-submenu">
-                    <i class="fa fa-calendar-check-o md-nav-icon" aria-hidden="true"></i>Absensi &amp; QR
-                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                </button>
-                <div class="md-sub" id="absensi-submenu">
-                    <a class="md-nav-link" href="#">
-                        <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>Rekap Absensi
+                @hasSection('sidebar')
+                    @yield('sidebar')
+                @else
+                    <a class="md-nav-link {{ request()->routeIs('*.dashboard') ? 'active' : '' }}"
+                        href="{{ route('dashboard') }}"
+                        @if (request()->routeIs('*.dashboard')) aria-current="page" @endif>
+                        <i class="fa fa-tachometer md-nav-icon" aria-hidden="true"></i>Dashboard
                     </a>
                     <a class="md-nav-link" href="#">
-                        <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>QR Absensi
+                        <i class="fa fa-users md-nav-icon" aria-hidden="true"></i>Data Karyawan
                     </a>
                     <a class="md-nav-link" href="#">
-                        <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>Registrasi Wajah
+                        <i class="fa fa-id-badge md-nav-icon" aria-hidden="true"></i>Data Jabatan
                     </a>
-                </div>
-                <a class="md-nav-link" href="#">
-                    <i class="fa fa-clock-o md-nav-icon" aria-hidden="true"></i>Pengajuan Lembur
-                </a>
-                <a class="md-nav-link" href="#">
-                    <i class="fa fa-credit-card md-nav-icon" aria-hidden="true"></i>Pinjaman Karyawan
-                </a>
-                <a class="md-nav-link" href="#">
-                    <i class="fa fa-cog md-nav-icon" aria-hidden="true"></i>Pengaturan
-                </a>
+                    <a class="md-nav-link" href="">
+                        <i class="fa fa-sitemap md-nav-icon" aria-hidden="true"></i>Data Divisi
+                    </a>
+                    <button class="md-parent" id="absensi-menu-toggle" type="button" aria-expanded="false"
+                        aria-controls="absensi-submenu">
+                        <i class="fa fa-calendar-check-o md-nav-icon" aria-hidden="true"></i>Absensi &amp; QR
+                        <i class="fa fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="md-sub" id="absensi-submenu">
+                        <a class="md-nav-link" href="#">
+                            <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>Rekap Absensi
+                        </a>
+                        <a class="md-nav-link" href="#">
+                            <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>QR Absensi
+                        </a>
+                        <a class="md-nav-link" href="#">
+                            <i class="fa fa-circle-o md-nav-icon" aria-hidden="true"></i>Registrasi Wajah
+                        </a>
+                    </div>
+                    <a class="md-nav-link" href="#">
+                        <i class="fa fa-clock-o md-nav-icon" aria-hidden="true"></i>Pengajuan Lembur
+                    </a>
+                    <a class="md-nav-link" href="#">
+                        <i class="fa fa-credit-card md-nav-icon" aria-hidden="true"></i>Pinjaman Karyawan
+                    </a>
+                    <a class="md-nav-link" href="#">
+                        <i class="fa fa-cog md-nav-icon" aria-hidden="true"></i>Pengaturan
+                    </a>
+                @endif
             </nav>
             <div class="md-side-bottom">
                 @include('partials.identity')
@@ -435,7 +442,10 @@
             </div>
         </main>
     </div>
+    @yield('mobile_bottom_nav')
+    @stack('modals')
     <script src="{{ asset($template . '/bower_components/jquery/js/jquery.min.js') }}"></script>
+    <script src="{{ asset($template . '/bower_components/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset($template . '/bower_components/datatables.net/js/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset($template . '/bower_components/datatables.net-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
     <script src="{{ asset($template . '/bower_components/datatables.net-responsive/js/dataTables.responsive.min.js') }}">
@@ -506,6 +516,13 @@
             if (mobileToggle) {
                 mobileToggle.addEventListener('click', toggleSidebar);
             }
+
+            window.closeMobileSidebar = function() {
+                if (mobile.matches) {
+                    mobileCollapsed = true;
+                    setCollapsed(true);
+                }
+            };
 
             document.querySelectorAll('.md-parent').forEach(function(parentButton) {
                 parentButton.addEventListener('click', function() {

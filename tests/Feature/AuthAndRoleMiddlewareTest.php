@@ -152,4 +152,65 @@ class AuthAndRoleMiddlewareTest extends TestCase
             ->assertSee('Pengaturan')
             ->assertSee('Budi Santoso');
     }
+
+    public function test_perusahaan_attendance_terminal_and_riwayat_render_with_role_middleware(): void
+    {
+        $perusahaan = User::factory()->perusahaan()->create([
+            'name' => 'PT Maju Jaya',
+        ]);
+        $karyawan = User::factory()->karyawan()->create();
+
+        $this->actingAs($perusahaan)
+            ->get(route('perusahaan.dashboard'))
+            ->assertOk()
+            ->assertSee('Terminal Presensi Perusahaan')
+            ->assertSee('Selamat datang, PT Maju Jaya')
+            ->assertSee('Pilih Mode Presensi Kantor')
+            ->assertSee('Pulang Lembur')
+            ->assertSee('Pemindai Wajah Biometrik')
+            ->assertSee('Riwayat QR &amp; Log', false)
+            ->assertSee('prs-bottom-nav');
+
+        $this->actingAs($perusahaan)
+            ->get(route('perusahaan.riwayat'))
+            ->assertOk()
+            ->assertSee('Riwayat Lengkap Pemindaian Wajah &amp; QR', false);
+
+        $this->actingAs($karyawan)
+            ->get(route('perusahaan.riwayat'))
+            ->assertForbidden();
+    }
+
+    public function test_karyawan_attendance_portal_routes_render_with_role_middleware(): void
+    {
+        $karyawan = User::factory()->karyawan()->create([
+            'name' => 'Budi Santoso',
+        ]);
+        $perusahaan = User::factory()->perusahaan()->create();
+
+        $this->actingAs($karyawan)
+            ->get(route('karyawan.dashboard'))
+            ->assertOk()
+            ->assertSee('Portal Presensi Pekerja')
+            ->assertSee('Selamat datang, Budi Santoso')
+            ->assertSee('Aksi: Scan QR Perusahaan')
+            ->assertSee('Riwayat Presensi Pribadi')
+            ->assertSee('Scanner QR Presensi Perusahaan')
+            ->assertSee('Profil Saya')
+            ->assertSee('prs-bottom-nav');
+
+        $this->actingAs($karyawan)
+            ->get(route('karyawan.scan-qr'))
+            ->assertOk()
+            ->assertSee('Scanner QR Presensi Perusahaan');
+
+        $this->actingAs($karyawan)
+            ->get(route('karyawan.profil'))
+            ->assertOk()
+            ->assertSee('Nomor Induk Karyawan (NIK)');
+
+        $this->actingAs($perusahaan)
+            ->get(route('karyawan.scan-qr'))
+            ->assertForbidden();
+    }
 }
